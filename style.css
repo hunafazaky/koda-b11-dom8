@@ -5,11 +5,24 @@ html {
 #app {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search {
+  width: 80%;
+  display: flex;
+}
+
+.search input {
+  flex: auto;
 }
 
 .library {
+  width: 80%;
   display: grid;
-  gap: 10px;
+  gap: 1rem;
   grid-template-columns: repeat(3, 1fr);
 }
 
@@ -19,14 +32,12 @@ html {
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .library figure img {
   width: 100%;
-  border: 2px solid antiquewhite;
+  border: 4px solid black;
   border-radius: 12px;
 }
 
@@ -34,16 +45,40 @@ html {
   display: flex;
   gap: 4px;
   justify-content: center;
+  align-items: center;
   margin: 24px;
 }
 
 .pagination a {
   text-decoration: none;
-  width: 24px;
-  height: 24px;
+  width: 2.4rem;
+  height: 2.4rem;
   aspect-ratio: 1/1;
   border-radius: 50%;
-  text-align: center;
-  line-height: 24px;
-  background-color: antiquewhite;
+  color: black;
+  font-weight: 700;
+  background-color: aliceblue;
+  border: 1px solid black;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination a.active {
+  background-color: coral;
+}
+
+/* Elipsis by Adam Whitcroft
+Source: https://www.svgrepo.com/svg/514113/elipsis/
+License: MIT — https://www.svgrepo.com/page/licensing/#MIT
+Author/source link: https://github.com/d8vjork/batch-icons
+ Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  */
+/* <span class="icon" aria-hidden="true"></span> */
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%23000000%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2032%2032%22%20version%3D%221.1%22%3E%0A%3Ctitle%3Eelipsis%3C%2Ftitle%3E%0A%3Cpath%20d%3D%22M0.384%2016q0%201.632%201.12%202.784t2.784%201.12%202.752-1.12%201.152-2.784-1.152-2.752-2.752-1.152-2.784%201.152-1.12%202.752zM12.096%2016q0%201.632%201.152%202.784t2.752%201.12%202.752-1.12%201.152-2.784-1.152-2.752-2.752-1.152-2.752%201.152-1.152%202.752zM23.808%2016q0%201.632%201.152%202.784t2.752%201.12%202.784-1.12%201.12-2.784-1.12-2.752-2.784-1.152-2.752%201.152-1.152%202.752z%22%2F%3E%0A%3C%2Fsvg%3E");
 }

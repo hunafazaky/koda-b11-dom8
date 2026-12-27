@@ -1,48 +1,39 @@
 async function getData() {
-  const library = document.querySelector(".library");
+  // Get important Element
   const pagination = document.querySelector(".pagination");
-  const figure = document.createElement("figure");
+  const library = document.querySelector(".library");
   const img = document.createElement("img");
+  const figure = document.createElement("figure");
   const caption = document.createElement("caption");
   figure.append(img, caption);
 
+  // Get current URL and page
   const url = new URL(window.location.href);
-  console.log(url);
-
   let currentPage = url.searchParams.get("page") || 1;
-  console.log(currentPage);
 
+  // Get global data
   const res = await fetch("https://rickandmortyapi.com/api/character/");
   const data = await res.json();
 
-  const arrayRange = (start, stop, step) =>
-    Array.from(
-      { length: Math.ceil((stop - start) / step) },
-      (_, i) => start + i * step
-    );
+  // Config
+  const limit = 6;
+  const start = (currentPage - 1) * limit;
+  const end = start + limit;
+  let totalPage = Math.ceil(data.info.count / limit);
 
-  let start = (currentPage - 1) * 6;
-  let end = start + 6;
+  // Function to create an array from range
+  const range = Array.from(
+    [1, 2, 3, 4, 5, 6],
+    (num) => num + (currentPage - 1) * limit
+  );
 
-  let range = arrayRange(start + 1, end + 1, 1);
-  console.log(range);
-
-  const newRes = await fetch(
+  // Fetch data for current page
+  const currentDataRes = await fetch(
     `https://rickandmortyapi.com/api/character/${[...range]}`
   );
-  const newData = await newRes.json();
+  const characters = await currentDataRes.json();
 
-  // let allCharacters = newData.results;
-  let characters = newData;
-
-  console.log(characters);
-
-  // if (characters.length < 6) {
-  // }
-  let totalPage = data.info.count / 6;
-  // let next = data.info.next;
-  // let prev = data.info.prev;
-
+  // Display all characters
   characters.forEach((element) => {
     const temp = figure.cloneNode(true);
     const img = temp.querySelector("img");
@@ -53,12 +44,68 @@ async function getData() {
     library.append(temp);
   });
 
-  for (let i = 0; i < totalPage; i++) {
-    const a = document.createElement("a");
-
-    a.setAttribute("href", url.origin, url.pathname, "?page=", i + 1);
-    a.textContent = i + 1;
+  // Set pagination
+  const aTemp = document.createElement("a");
+  if (parseInt(currentPage) < 4) {
+    for (let i = 1; i < 6; i++) {
+      const a = aTemp.cloneNode("a");
+      a.setAttribute("href", url.origin + url.pathname + "?page=" + i);
+      a.textContent = i;
+      if (i === parseInt(currentPage)) a.classList.add("active");
+      pagination.append(a);
+    }
+    const a = aTemp.cloneNode("a");
+    a.setAttribute("href", url.origin + url.pathname + "?page=" + totalPage);
+    a.textContent = totalPage;
+    pagination.insertAdjacentHTML(
+      "beforeend",
+      `<span class="icon" aria-hidden="true"></span>`
+    );
     pagination.append(a);
+  } else if (parseInt(currentPage) > totalPage - 3) {
+    const a = aTemp.cloneNode("a");
+    a.setAttribute("href", url.origin + url.pathname + "?page=1");
+    a.textContent = 1;
+    pagination.append(a);
+    pagination.insertAdjacentHTML(
+      "beforeend",
+      `<span class="icon" aria-hidden="true"></span>`
+    );
+    for (let i = totalPage - 4; i <= totalPage; i++) {
+      const a = aTemp.cloneNode("a");
+      a.setAttribute("href", url.origin + url.pathname + "?page=" + i);
+      a.textContent = i;
+      if (i === parseInt(currentPage)) a.classList.add("active");
+      pagination.append(a);
+    }
+  } else {
+    const first = aTemp.cloneNode("a");
+    first.setAttribute("href", url.origin + url.pathname + "?page=1");
+    first.textContent = 1;
+    pagination.append(first);
+    pagination.insertAdjacentHTML(
+      "beforeend",
+      `<span class="icon" aria-hidden="true"></span>`
+    );
+    for (
+      let i = parseInt(currentPage) - 1;
+      i <= parseInt(currentPage) + 1;
+      i++
+    ) {
+      const a = aTemp.cloneNode("a");
+      a.setAttribute("href", url.origin + url.pathname + "?page=" + i);
+      a.textContent = i;
+      if (i === parseInt(currentPage)) a.classList.add("active");
+      pagination.append(a);
+    }
+    const last = aTemp.cloneNode("a");
+    last.setAttribute("href", url.origin + url.pathname + "?page=" + totalPage);
+    last.textContent = totalPage;
+    pagination.insertAdjacentHTML(
+      "beforeend",
+      `<span class="icon" aria-hidden="true"></span>`
+    );
+    pagination.append(last);
   }
 }
 
